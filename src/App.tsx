@@ -296,7 +296,6 @@ export function App() {
 
       <main ref={mainRef}>
         <InicioSection lang={lang} onNavigate={handleNavigate} />
-        <SobreSection lang={lang} />
         <InvestigacaoSection pistas={pistas} lang={lang} />
         <ProcuradosSection procurados={procurados} provincias={provincias} lang={lang} />
         <DenunciaSection provincias={provincias} lang={lang} />
@@ -304,6 +303,7 @@ export function App() {
         <DireccoesSection direccoes={direccoes} lang={lang} />
         <LegislacaoSection legislacao={legislacao} lang={lang} />
         <ContactosSection lang={lang} />
+        <SobreSection lang={lang} />
       </main>
 
       <Footer lang={lang} onNavigate={handleNavigate} />

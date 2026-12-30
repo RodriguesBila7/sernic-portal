@@ -28,7 +28,6 @@ export interface SectionMeta {
 
 export const SECTIONS: readonly SectionMeta[] = [
   { id: 'inicio', title: 'Início' },
-  { id: 'sobre', title: 'Sobre', hint: 'Missão, visão e valores' },
   { id: 'investigacao', title: 'Investigação', hint: 'Siga as pistas de uma investigação' },
   { id: 'procurados', title: 'Procurados', hint: 'Pesquisar fichas por nome ou província' },
   { id: 'denuncia', title: 'Denúncia', hint: 'Partilhar uma informação' },
@@ -36,6 +35,7 @@ export const SECTIONS: readonly SectionMeta[] = [
   { id: 'direccoes', title: 'Direcções', hint: 'Atendimento nas províncias' },
   { id: 'legislacao', title: 'Legislação', hint: 'Leis e regulamentos' },
   { id: 'contactos', title: 'Contactos', hint: 'Telefone, email e endereço' },
+  { id: 'sobre', title: 'Sobre', hint: 'Missão, visão e valores' },
 ] as const;
 
 export const ORBIT_SECTIONS = SECTIONS.slice(1);
