@@ -1,0 +1,448 @@
+import type { ForensicIconKey, SectionId } from './sections';
+
+export type Lang = 'pt' | 'en';
+export type ThemeMode = 'light' | 'dark';
+
+export interface OrganicDirectorate {
+  id: string;
+  label: Record<Lang, string>;
+  shortTag: Record<Lang, string>;
+  description: Record<Lang, string>;
+  targetSection: SectionId;
+  // Percent position on the wide elliptical orbit around the SERNIC emblem
+  left: number;
+  top: number;
+}
+
+export const ORGANIC_DIRECTORATES: readonly OrganicDirectorate[] = [
+  {
+    id: 'geral',
+    label: {
+      pt: 'Direcção Geral',
+      en: 'General Directorate',
+    },
+    shortTag: {
+      pt: 'COORDENAÇÃO SUPERIOR',
+      en: 'EXECUTIVE COMMAND',
+    },
+    description: {
+      pt: 'Assegura a direcção estratégica, coordenação nacional e representação institucional do SERNIC sob superintendência do Procurador-Geral da República.',
+      en: 'Ensures strategic leadership, national coordination, and institutional representation of SERNIC under the oversight of the Attorney General.',
+    },
+    targetSection: 'sobre',
+    left: 50,
+    top: 8,
+  },
+  {
+    id: 'instrucao',
+    label: {
+      pt: 'Direcção de Investigação e Instrução Criminal',
+      en: 'Criminal Investigation and Instruction Directorate',
+    },
+    shortTag: {
+      pt: 'PROCESSO PENAL',
+      en: 'CRIMINAL PROCEEDINGS',
+    },
+    description: {
+      pt: 'Conduz diligências de investigação criminal e instrução preparatória em coadjuvação directa com as autoridades judiciárias competentes.',
+      en: 'Conducts criminal investigation and preliminary instruction proceedings in direct assistance to judicial authorities.',
+    },
+    targetSection: 'investigacao',
+    left: 87,
+    top: 30,
+  },
+  {
+    id: 'operativa',
+    label: {
+      pt: 'Direcção de Investigação Operativa',
+      en: 'Operative Investigation Directorate',
+    },
+    shortTag: {
+      pt: 'ACÇÃO OPERACIONAL',
+      en: 'FIELD OPERATIONS',
+    },
+    description: {
+      pt: 'Executa operações tácticas, vigilância, recolha de informações e combate ao crime organizado e complexo em todo o território nacional.',
+      en: 'Executes tactical operations, surveillance, intelligence gathering, and actions against organized and complex crime nationwide.',
+    },
+    targetSection: 'procurados',
+    left: 86,
+    top: 72,
+  },
+  {
+    id: 'tecnica',
+    label: {
+      pt: 'Direcção da Técnica Criminalística',
+      en: 'Forensic Science Directorate',
+    },
+    shortTag: {
+      pt: 'LABORATÓRIO & PERÍCIA',
+      en: 'FORENSICS & LAB',
+    },
+    description: {
+      pt: 'Realiza exames e perícias forenses de ADN, impressões digitais, balística, documentoscopia e vestígios digitais no laboratório criminalístico.',
+      en: 'Performs forensic examinations including DNA, fingerprints, ballistics, document analysis, and digital evidence in the forensic lab.',
+    },
+    targetSection: 'investigacao',
+    left: 50,
+    top: 92,
+  },
+  {
+    id: 'registo',
+    label: {
+      pt: 'Direcção de Registo Policial',
+      en: 'Police Records Directorate',
+    },
+    shortTag: {
+      pt: 'CADASTRO & DADOS',
+      en: 'RECORDS & DATA',
+    },
+    description: {
+      pt: 'Gere o arquivo criminal, identificação policial, histórico de processos e integridade dos registos de apoio à investigação.',
+      en: 'Manages criminal archives, police identification, case histories, and record integrity supporting ongoing investigations.',
+    },
+    targetSection: 'direccoes',
+    left: 14,
+    top: 72,
+  },
+  {
+    id: 'interpol',
+    label: {
+      pt: 'Interpol',
+      en: 'Interpol',
+    },
+    shortTag: {
+      pt: 'COOPERAÇÃO INTERNACIONAL',
+      en: 'INTERNATIONAL COOPERATION',
+    },
+    description: {
+      pt: 'Articula a cooperação policial internacional, alertas transfronteiriços e partilha segura de informação criminal com o Gabinete Central Nacional.',
+      en: 'Coordinates international police cooperation, cross-border alerts, and secure criminal intelligence sharing through the National Central Bureau.',
+    },
+    targetSection: 'contactos',
+    left: 13,
+    top: 30,
+  },
+] as const;
+
+export const SECTION_LABELS: Record<Lang, Record<SectionId, string>> = {
+  pt: {
+    inicio: 'Início',
+    sobre: 'Sobre',
+    investigacao: 'Investigação',
+    procurados: 'Procurados',
+    denuncia: 'Denúncia',
+    noticias: 'Notícias',
+    direccoes: 'Direcções',
+    legislacao: 'Legislação',
+    contactos: 'Contactos',
+  },
+  en: {
+    inicio: 'Home',
+    sobre: 'About',
+    investigacao: 'Investigation',
+    procurados: 'Wanted',
+    denuncia: 'Report',
+    noticias: 'News',
+    direccoes: 'Directorates',
+    legislacao: 'Legislation',
+    contactos: 'Contacts',
+  },
+};
+
+export const THEME_COPY: Record<Lang, Record<SectionId, [string, string]>> = {
+  pt: {
+    inicio: [
+      'Ciência forense',
+      'ADN, impressões digitais e balística ajudam a reconstruir os factos.',
+    ],
+    sobre: [
+      'A importância da ética',
+      'A justiça procura-se sem comprometer os direitos de cada pessoa.',
+    ],
+    investigacao: [
+      'O local do crime',
+      'Tudo começa aqui: o menor vestígio pode mudar o rumo do caso.',
+    ],
+    procurados: [
+      'Interrogatório de suspeitos',
+      'Estratégia e rigor, sempre dentro da lei.',
+    ],
+    denuncia: [
+      'Entrevista a testemunhas',
+      'Cada relato pode esclarecer contradições e completar a cronologia.',
+    ],
+    noticias: [
+      'Tecnologia na investigação',
+      'Análise de dados e perícia digital reforçam os métodos tradicionais.',
+    ],
+    direccoes: [
+      'Recolha de provas',
+      'Provas físicas, digitais e testemunhais, preservadas e documentadas.',
+    ],
+    legislacao: [
+      'Estudos de caso',
+      'Aprender com casos passados melhora a investigação futura.',
+    ],
+    contactos: [
+      'Introdução à investigação criminal',
+      'Recolher provas, analisar factos e descobrir a verdade.',
+    ],
+  },
+  en: {
+    inicio: [
+      'Forensic Science',
+      'DNA, fingerprints, and ballistics help reconstruct the facts.',
+    ],
+    sobre: [
+      'The Importance of Ethics',
+      'Justice is pursued without compromising the rights of any individual.',
+    ],
+    investigacao: [
+      'The Crime Scene',
+      'Everything starts here: the smallest trace can change the course of a case.',
+    ],
+    procurados: [
+      'Suspect Questioning',
+      'Strategy and rigor, always within the framework of the law.',
+    ],
+    denuncia: [
+      'Witness Interviews',
+      'Every statement can clarify contradictions and complete the timeline.',
+    ],
+    noticias: [
+      'Technology in Investigation',
+      'Data analysis and digital forensics reinforce traditional methods.',
+    ],
+    direccoes: [
+      'Evidence Collection',
+      'Physical, digital, and testimonial evidence preserved and documented.',
+    ],
+    legislacao: [
+      'Case Studies',
+      'Learning from past cases improves future criminal investigations.',
+    ],
+    contactos: [
+      'Introduction to Criminal Investigation',
+      'Gather evidence, analyze facts, and uncover the truth.',
+    ],
+  },
+};
+
+export const FIGURE_META_I18N: Record<Lang, Record<ForensicIconKey, { label: string; code: string }>> = {
+  pt: {
+    detective: { label: 'Investigador', code: 'CAMPO' },
+    lupa: { label: 'Lupa forense', code: 'EXAME' },
+    pegada: { label: 'Pegada', code: 'VESTÍGIO' },
+    luva: { label: 'Luva de perícia', code: 'CUSTÓDIA' },
+    lanterna: { label: 'Lanterna táctica', code: 'INSPECÇÃO' },
+    marca: { label: 'Marcador de prova', code: 'REGISTO' },
+    pasta: { label: 'Dossiê criminal', code: 'ARQUIVO' },
+    fita: { label: 'Fita de isolamento', code: 'PERÍMETRO' },
+    bloco: { label: 'Bloco técnico', code: 'RELATÓRIO' },
+  },
+  en: {
+    detective: { label: 'Investigator', code: 'FIELD' },
+    lupa: { label: 'Forensic Lens', code: 'EXAM' },
+    pegada: { label: 'Footprint', code: 'TRACE' },
+    luva: { label: 'Forensic Glove', code: 'CUSTODY' },
+    lanterna: { label: 'Tactical Light', code: 'INSPECT' },
+    marca: { label: 'Evidence Marker', code: 'RECORD' },
+    pasta: { label: 'Case File', code: 'ARCHIVE' },
+    fita: { label: 'Crime Scene Tape', code: 'PERIMETER' },
+    bloco: { label: 'Field Notebook', code: 'REPORT' },
+  },
+};
+
+export const UI_COPY = {
+  pt: {
+    notice: 'Protótipo de proposta. Não é o site oficial do SERNIC.',
+    brandSubtitle: 'Serviço Nacional de Investigação Criminal',
+    sedeTag: 'INSTITUIÇÃO · SEDE',
+    sedeTitle: 'Serviço Nacional de Investigação Criminal',
+    sedeSubtitle: 'Direcção da Cidade de Maputo — Rua John Issa',
+    sedeReportCta: 'Fazer Denúncia',
+    sedeContactCta: 'Contactos',
+    sedePhotoAlt: 'Parte frontal do edifício do Serviço Nacional de Investigação Criminal (SERNIC), Direcção da Cidade de Maputo',
+    soundOn: 'Som ligado',
+    soundOff: 'Som desligado',
+    darkMode: 'Escuro',
+    lightMode: 'Claro',
+    darkAria: 'Activar modo escuro',
+    lightAria: 'Activar modo claro',
+    navAria: 'Menu principal',
+    bannerRegion: 'Tema da secção',
+    sysActive: 'SYS.ATIVO',
+    nextFigureAria: 'Clique para avançar para a próxima figura.',
+    nextFigureTitle: 'Clique para avançar figura',
+    currentFigure: 'Figura actual',
+    heroTitle: 'Investigar com rigor. Esclarecer a verdade.',
+    heroSubtitle: 'Serviço Nacional de Investigação Criminal de Moçambique',
+    orbitAria: 'Estrutura orgânica do SERNIC',
+    orbitDefaultHint: 'Seleccione ou passe o cursor sobre uma direcção para consultar as suas atribuições.',
+    orbitViewMore: 'Consultar secção relacionada',
+    hexLab: 'Laboratório',
+    hexTech: 'Técnica criminalística',
+    hexMaputo: 'Direcção da Cidade de Maputo',
+    sobreTitle: 'Sobre o SERNIC',
+    sobreLead:
+      'O SERNIC tem autonomia administrativa, técnica e táctica e é superintendido pelo Procurador-Geral da República.',
+    missao: 'Missão',
+    missaoText: 'Coadjuvar as autoridades judiciárias na realização das finalidades do processo.',
+    visao: 'Visão',
+    visaoText: 'Ser um serviço de investigação criminal eficaz e eficiente na busca da verdade material.',
+    valores: 'Valores',
+    valoresText:
+      'Legalidade, isenção, objectividade, integridade, dignidade da pessoa humana, proactividade e sigilo profissional.',
+    elementosTitle: 'Elementos identificativos',
+    invTitle: 'Siga as pistas',
+    invLead: 'Ilumine a cena com o rato ou o dedo e abra os seis marcadores.',
+    invOf: 'de',
+    invStart: 'Encontre o primeiro marcador.',
+    invDone: 'Percurso completo.',
+    invDonePrompt: 'Tem uma informação real?',
+    invDoneLink: 'Contacte o SERNIC',
+    invMarker: 'Pista',
+    procTitle: 'Procurados',
+    procLead:
+      'Fichas fictícias, apenas para demonstrar o desenho. Toda a pessoa se presume inocente até condenação.',
+    procSearchPlaceholder: 'Pesquisar nome ou crime',
+    procSearchAria: 'Pesquisar',
+    procAllProvinces: 'Todas as províncias',
+    procProvinceAria: 'Província',
+    procNoPhoto: 'Sem fotografia',
+    procEmpty: 'Nenhuma ficha encontrada. Altere a pesquisa ou a província.',
+    denTitle: 'Fazer uma denúncia',
+    denLead:
+      'As informações submetidas são gravadas de forma segura na base de dados PostgreSQL com código de protocolo. Para urgências ou denúncia oficial, use denuncias@sernic.gov.mz ou 21421824.',
+    denProvince: 'Província',
+    denChoose: 'Escolher',
+    denWhat: 'O que aconteceu?',
+    denContact: 'Contacto (opcional)',
+    denSubmit: 'Enviar denúncia',
+    denSubmitting: 'A registar…',
+    denErrProv: 'Escolha a província onde ocorreram os factos.',
+    denErrLen: 'Descreva o ocorrido com pelo menos 10 caracteres.',
+    denErrConfig: 'Base de dados não configurada. Verifique as variáveis VITE_SUPABASE_*.',
+    denErrFail: 'Não foi possível registar a denúncia.',
+    denErrNet: 'Falha de ligação ao servidor. Tente novamente ou use denuncias@sernic.gov.mz.',
+    denOkPrefix: 'Denúncia registada na base de dados. Protocolo:',
+    denOkSuffix: 'Guarde este código para referência.',
+    denOkGeneric: 'Denúncia registada na base de dados.',
+    notTitle: 'Fique atento às últimas notícias',
+    notBannerAlt: 'Brasão do SERNIC sobre rede digital',
+    dirTitle: 'Direcções provinciais',
+    legTitle: 'Legislação',
+    legOpenPdf: 'Abrir PDF',
+    contTitle: 'Contactos',
+    contAddress: 'Endereço',
+    contPhone: 'Telefone',
+    contEmail: 'Correio electrónico',
+    contFormTitle: 'Enviar mensagem',
+    contName: 'Nome',
+    contMessage: 'Mensagem',
+    contSend: 'Enviar mensagem',
+    contSending: 'A enviar…',
+    contDirections: 'Como chegar',
+    contMapLink: 'Abrir no Google Maps',
+    contErrFail: 'Não foi possível enviar a mensagem.',
+    contErrNet: 'Falha de ligação ao servidor. Tente novamente mais tarde.',
+    contOkPrefix: 'Mensagem registada com sucesso. Protocolo:',
+    contOkGeneric: 'Mensagem registada com sucesso.',
+  },
+  en: {
+    notice: 'Proposal prototype. Not the official SERNIC website.',
+    brandSubtitle: 'National Criminal Investigation Service',
+    sedeTag: 'INSTITUTION · HEADQUARTERS',
+    sedeTitle: 'National Criminal Investigation Service',
+    sedeSubtitle: 'Maputo City Directorate — Rua John Issa',
+    sedeReportCta: 'Submit Report',
+    sedeContactCta: 'Contacts',
+    sedePhotoAlt: 'Front facade of the National Criminal Investigation Service (SERNIC), Maputo City Directorate',
+    soundOn: 'Sound on',
+    soundOff: 'Sound off',
+    darkMode: 'Dark',
+    lightMode: 'Light',
+    darkAria: 'Enable dark mode',
+    lightAria: 'Enable light mode',
+    navAria: 'Main menu',
+    bannerRegion: 'Section theme',
+    sysActive: 'SYS.ACTIVE',
+    nextFigureAria: 'Click to advance to the next figure.',
+    nextFigureTitle: 'Click to advance figure',
+    currentFigure: 'Current figure',
+    heroTitle: 'Investigate with rigor. Uncover the truth.',
+    heroSubtitle: 'National Criminal Investigation Service of Mozambique',
+    orbitAria: 'SERNIC organizational structure',
+    orbitDefaultHint: 'Select or hover over a directorate to view its mandate.',
+    orbitViewMore: 'Open related section',
+    hexLab: 'Laboratory',
+    hexTech: 'Forensic Technique',
+    hexMaputo: 'Maputo City Directorate',
+    sobreTitle: 'About SERNIC',
+    sobreLead:
+      'SERNIC holds administrative, technical, and tactical autonomy under the supervision of the Attorney General of the Republic.',
+    missao: 'Mission',
+    missaoText: 'Assist judicial authorities in achieving the objectives of criminal proceedings.',
+    visao: 'Vision',
+    visaoText: 'To be an effective and efficient criminal investigation service in pursuit of material truth.',
+    valores: 'Values',
+    valoresText:
+      'Legality, impartiality, objectivity, integrity, human dignity, proactivity, and professional secrecy.',
+    elementosTitle: 'Identification Elements',
+    invTitle: 'Follow the clues',
+    invLead: 'Illuminate the scene with your mouse or finger and open all six markers.',
+    invOf: 'of',
+    invStart: 'Find the first marker.',
+    invDone: 'Investigation trail complete.',
+    invDonePrompt: 'Do you have real information?',
+    invDoneLink: 'Contact SERNIC',
+    invMarker: 'Clue',
+    procTitle: 'Wanted',
+    procLead:
+      'Fictional records shown solely to demonstrate the layout. Everyone is presumed innocent until convicted.',
+    procSearchPlaceholder: 'Search name or offense',
+    procSearchAria: 'Search',
+    procAllProvinces: 'All provinces',
+    procProvinceAria: 'Province',
+    procNoPhoto: 'No photo',
+    procEmpty: 'No records found. Adjust your search or province filter.',
+    denTitle: 'Submit a report',
+    denLead:
+      'Submitted reports are securely saved in the PostgreSQL database with a protocol code. For urgent or official reports, use denuncias@sernic.gov.mz or 21421824.',
+    denProvince: 'Province',
+    denChoose: 'Select',
+    denWhat: 'What happened?',
+    denContact: 'Contact (optional)',
+    denSubmit: 'Submit report',
+    denSubmitting: 'Saving…',
+    denErrProv: 'Please select the province where the events occurred.',
+    denErrLen: 'Please describe the incident with at least 10 characters.',
+    denErrConfig: 'Database not configured. Check your VITE_SUPABASE_* variables.',
+    denErrFail: 'Unable to submit the report.',
+    denErrNet: 'Connection error. Try again or email denuncias@sernic.gov.mz.',
+    denOkPrefix: 'Report saved to database. Protocol:',
+    denOkSuffix: 'Save this code for your reference.',
+    denOkGeneric: 'Report saved to database.',
+    notTitle: 'Stay updated with the latest news',
+    notBannerAlt: 'SERNIC emblem over a digital network',
+    dirTitle: 'Provincial Directorates',
+    legTitle: 'Legislation',
+    legOpenPdf: 'Open PDF',
+    contTitle: 'Contacts',
+    contAddress: 'Address',
+    contPhone: 'Phone',
+    contEmail: 'Email',
+    contFormTitle: 'Send a message',
+    contName: 'Name',
+    contMessage: 'Message',
+    contSend: 'Send message',
+    contSending: 'Sending…',
+    contDirections: 'How to get here',
+    contMapLink: 'Open in Google Maps',
+    contErrFail: 'Unable to send the message.',
+    contErrNet: 'Connection error. Please try again later.',
+    contOkPrefix: 'Message recorded successfully. Protocol:',
+    contOkGeneric: 'Message recorded successfully.',
+  },
+} as const;
